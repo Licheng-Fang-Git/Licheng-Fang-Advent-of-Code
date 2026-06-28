@@ -42,6 +42,7 @@ class Node:
         self.node_list.append(node)
         self.clockwise_list(node.left)
         return
+
     def get_clockwise_node(self, root, node):
         self.node_list = []
         self.clockwise_list(root)

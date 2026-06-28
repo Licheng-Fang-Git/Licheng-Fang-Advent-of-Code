@@ -21,10 +21,11 @@ def bfs(node, cur_light):
             visited.add(one_b)
             heapq.heappush(hq, (press + 1, one_b, new_cur_light, visited.copy()))
         count += 1
+def bfs_part_two():
+    pass
 
 total = 0
 for machine in file:
-    print(machine)
     curly_braces, end_bracket, opening_paren = machine.find("{"), machine.find("]"), machine.find("(")
     indicator_lights = list(machine[1:opening_paren - 2])
     buttons = []
@@ -38,14 +39,14 @@ for machine in file:
     buttons.append(one_button)
     buttons = {tuple(b) for b in buttons}
     minimum_buttons = float("inf")
-    for b in buttons:
-        # test_press = dfs(b, "." * len(indicator_lights), 0)
-        test_press = bfs(b, "." * len(indicator_lights))
-        if test_press is not None:
-            minimum_buttons = min(minimum_buttons, test_press)
+    # for b in buttons:
+    #     test_press = bfs(b, "." * len(indicator_lights))
+    #     if test_press is not None:
+    #         minimum_buttons = min(minimum_buttons, test_press)
     total += minimum_buttons
-    print(minimum_buttons)
+    print(buttons)
     joltages = machine[curly_braces:]
+    print(joltages)
 
 print(total)
 
