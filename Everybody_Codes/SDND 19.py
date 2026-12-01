@@ -1,4 +1,4 @@
-file = open("../input").readlines()
+file = open("/Users/andyfang/Advent-1/input").readlines()
 locations = [(0,0,0)]
 prev_start = -1
 def part_one(prev_s, next_start, n_open, n_height, prev_loc):
