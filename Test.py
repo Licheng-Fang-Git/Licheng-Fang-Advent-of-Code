@@ -1,22 +1,24 @@
-from collections import Counter
-with open("input") as file:
-    lines = file.readlines()
-
-beam_counts = Counter({lines[0].index("S"): 1})
-
-splitter_data = [{i for i, char in enumerate(row) if char == "^"} for row in lines[2::2]]
-print(splitter_data)
-for i, row in enumerate(splitter_data):
-    updated = Counter()
-    print(beam_counts)
-    print(row)
-    for column, count in beam_counts.items():
-        print(column,count)
-        if column in row:
-            updated[column - 1] += count
-            updated[column + 1] += count
-        else:
-            updated[column] += count
-    beam_counts = updated
-print(beam_counts)
-print(sum(beam_counts.values()))
+def is_palindrome(q):
+    if len(q) <= 1:
+        return True
+    s = ArrayStack()
+    middle_idx = len(q) // 2
+    for _ in range(middle_idx):
+        s.push(q.dequeue())
+    equal = True
+    if len(q) % 2 != 0:
+        q.enqueue(q.dequeue())
+    m = len(q)
+    n = len(s)
+    for _ in range(n):
+        val1 = q.dequeue()
+        val2 = s.pop()
+        if val1 != val2:
+            equal = False
+        s.push(val1)
+        q.enqueue(val2)
+    for _ in range(n):
+        q.enqueue(s.pop())
+    for _ in range(m):
+        q.enqueue(q.dequeue())
+    return equal
