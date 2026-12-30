@@ -1,7 +1,5 @@
 file = open("/Users/andyfang/Advent-1/input.txt").read().split("\n")
 
-
-
 def if_statement_check(stack):
     if len(stack) > 3:
         comparing_val = int(stack.pop())
@@ -34,6 +32,7 @@ def merge_intervals():
 
 def part_two():
     intervals = [[2026, 2026]]
+    count = 0
     for k in range(len(file)-1, -1, -1):
         instructions = file[k].split(" ")
         i = 2
@@ -52,8 +51,17 @@ def part_two():
                     stack.append(instructions[i])
             i += 1
         
+        true_condition_met = False
+        false_condition_met = False
         for interval in intervals:
-            
+            before_acc = 
+            if if_statement_check_part2(stack, interval):
+                true_condition_met = True
+
+        
+        count += 1
+        if count == 2:
+            break
 
 
 
