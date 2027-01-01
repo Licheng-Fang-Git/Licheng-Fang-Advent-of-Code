@@ -1,73 +1,48 @@
-#include <string>
-#include <vector>
 #include <iostream>
-#include <sstream>
-#include <cstdlib>
+#include <fstream>
+#include <string>
 
-#include "aoc_day_0.h"
-#include "file_utils.h"
-
-using namespace std;
-
-AocDay0::AocDay0():AocDay(0)
-{
-}
-
-AocDay0::~AocDay0()
-{
-}
-
-vector<long> AocDay0::read_input(string filename)
-{
-    FileUtils fileutils;
-    vector<string> raw_lines;
-    vector<long> data;
-    if (!fileutils.read_as_list_of_strings(filename, raw_lines))
-    {
-        cerr << "Error reading in the data from " << filename << endl;
-        return data;
+int part_one(std::istream& file){
+    std::string line;
+    int total = 0;
+    while (std::getline(file, line)) {
+        std::string input_num =  line;
+        int num = std::stoi(input_num);
+        num = (num/3) - 2;
+        total += num;
     }
-    for (vector<string>::iterator iter = raw_lines.begin(); iter != raw_lines.end(); ++iter)
-    {
-        long l;
-        string to_convert = *iter;
-        l = strtol(to_convert.c_str(), NULL, 10);
-        data.push_back(l);
-    }
-    return data;
+    return total;
 }
 
-string AocDay0::part1(string filename, vector<string> extra_args)
-{
-    vector<long> data = read_input(filename);
-    long sum = 0;
-    for (vector<long>::iterator iter = data.begin(); iter != data.end(); ++iter)
-    {
-        sum+=*iter;
-    }
-    ostringstream out;
-    out << sum;
-    return out.str();
-}
-
-string AocDay0::part2(string filename, vector<string> extra_args)
-{
-    if (extra_args.size() > 0)
-    {
-        cout << "There are " << extra_args.size() << " extra arguments given:" << endl;
-        for (vector<string>::iterator iter = extra_args.begin(); iter != extra_args.end(); ++iter)
-        {
-            cout << "[" << *iter << "]" << endl;
+int part_two(std::istream& file){
+    std::cout << "hi" << "\n";
+    std::string line;
+    int total = 0;
+    while (std::getline(file, line)) {
+        int fuel_total = 0;
+        std::string input_num =  line;
+        int num = std::stoi(input_num);
+        std::cout << num << "\n";
+        while ((num/3) - 2 > 0){
+            num = (num/3) - 2;
+            std::cout << num << std::endl;
+            fuel_total += num;
         }
+        total += fuel_total;
     }
-    
-    vector<long> data = read_input(filename);
-    long sum = 0;
-    for (vector<long>::iterator iter = data.begin(); iter != data.end(); ++iter)
-    {
-        sum-=*iter;
+    return total;
+}
+
+int main() {
+    std::ifstream file("../input.txt");
+
+    // Always verify the file opened successfully
+    if (!file.is_open()) {
+        std::cerr << "Error: Could not open file.\n";
+        return 1;
     }
-    ostringstream out;
-    out << sum;
-    return out.str();
+    // std::cout << part_one(file) << std::endl;
+    std::cout << part_two(file) << std::endl;
+
+    return 0;
 }
